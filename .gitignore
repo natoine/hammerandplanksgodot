@@ -1,0 +1,70 @@
+# --- Godot ---
+# Versionner les *.import, les *.uid et export_presets.cfg.
+.godot/
+*.translation
+*.tmp
+/android/
+
+# --- Exports du jeu ---
+/build/
+/builds/
+/export/
+/exports/
+*.pck
+
+# --- Extension C++ (GDExtension) ---
+.sconsign*.dblite
+.scons_temp/
+.scons_cache/
+*.o
+*.os
+*.obj
+*.a
+*.lib
+*.exp
+*.ilk
+*.pdb
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+compile_commands.json
+.cache/
+
+# --- Modèles de pose : téléchargés par script, jamais versionnés ---
+*.onnx
+*.onnx.data
+*.ort
+*.pt
+*.pth
+
+# --- Blender : sauvegardes et rendus temporaires ---
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend@
+/assets-src/**/render/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Secrets et réglages locaux ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# --- Journaux et système ---
+*.log
+*~
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
