@@ -36,6 +36,21 @@ func test_missing_camera_is_reported() -> void:
 	assert_eq(tracker.get_status(), PoseTracker.OFF)
 
 
+## Sans carte graphique utilisable, la pose est calculée sur le processeur.
+func test_broken_gpu_falls_back_to_the_processor() -> void:
+	if not FileAccess.file_exists(_options()["network"]):
+		pending("modèle absent")
+		return
+	var options := _options()
+	assert_true(options.prefer_gpu)
+	options["webgpu_library"] = "/nowhere/webgpu.so"
+	var tracker := PoseTracker.new()
+	tracker.configure(options)
+	var pose := tracker.analyze(Image.create_empty(64, 48, false, Image.FORMAT_RGB8))
+	assert_eq(tracker.get_error(), "")
+	assert_eq(pose.joints_3d.size(), 70)
+
+
 func test_analyze_returns_finite_joints() -> void:
 	if not FileAccess.file_exists(_options()["network"]):
 		pending("modèle absent")

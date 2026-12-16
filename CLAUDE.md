@@ -47,20 +47,30 @@ python3 scripts/fetch.py [dev models compare windows]   # dépendances épinglé
 .venv/bin/python scripts/test.py                        # tout : Python, sprites, C++, Godot
 .venv/bin/python scripts/export.py windows|linux        # build/export/*.zip
 .venv/bin/python assets-src/build_sprites.py [--only NOM]  # sprites, avec Blender
-third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- --bench=10 [--gpu] [--threads=N]
+.venv/bin/python assets-src/build_sounds.py             # bruitages, par synthèse
+third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- [--mode=keyboard|gamepad|motion] [--bench=10] [--cpu] [--diagnostics] [--gallery]
 ```
 
-`--bench` et l'écran de contrôle allument la webcam de l'utilisateur : le prévenir, et ne jamais enregistrer ni regarder ses images sans son accord.
+`--mode=motion` et `--diagnostics` allument la webcam de l'utilisateur, comme un lancement sans option si ce mode est sauvegardé : le prévenir, et ne jamais enregistrer ni regarder ses images sans son accord.
 
 ## Pièges
 
-**Godot** : `CameraServer` est une coquille vide sous Windows (`modules/camera/camera_win.cpp`, 4.8-stable).
+**Godot**
+- `CameraServer` est une coquille vide sous Windows (`modules/camera/camera_win.cpp`, 4.8-stable).
+- Une fenêtre masquée ou un écran en veille bloque le rendu : pour une capture ou une mesure automatique, ajouter `--disable-vsync`.
+- Ne pas nommer une énumération ou une classe comme une classe native (`Control`…) : l'erreur affichée désigne un autre fichier.
+
+**Jeu**
+- Caps en degrés, positifs vers la droite, et y vers le bas : c'est l'inverse de la version Kotlin.
+- `Battle` (`game/combat/`) contient toutes les règles, en unités de l'ancien jeu, sans nœud ni affichage. `play.gd` écoute ses signaux pour les effets et les sons.
+- Terrain deux fois plus petit que l'ancien : portées et boulets ennemis réduits (`Weapon.ARENA_SCALE`). Après un changement d'équilibrage, vérifier `test_simulated_games`.
+- `PlayerInput.read_axis()` est la seule entrée du jeu. Tests sans webcam : `game/tests/fake_tracker.gd` remplace `PoseTracker`.
 
 **InstantHMR**
 - Livrer seulement `medium-commercial` (ou ses variantes fit). `nano`, `tiny`, `small` et `medium` sont non commerciaux.
 - Le réseau ne donne pas les points 3D : ils viennent de `mhr-body.onnx`. Ne demander que la sortie `joints_3d`, pas le maillage.
 - Ne pas reprendre le prétraitement Kotlin (224 px, ancien modèle). Lire `image_size` dans les métadonnées et suivre `instanthmr/inference.py` pour le découpage et `cliff_cond`.
-- Modèle retenu : `medium-commercial` sans fit, sur processeur par défaut. Les variantes fit n'apportent pas de gain net et sont bruitées sur GPU. Mesures : README.
+- Modèle retenu : `medium-commercial` sans fit, sur GPU par défaut, processeur en secours (`--cpu`). Les variantes fit n'apportent pas de gain net et sont bruitées sur GPU. Mesures : README.
 - `scripts/pose_reference.py` est la référence ; le C++ doit donner le même résultat (testé).
 
 **Extension et bibliothèques**
@@ -99,6 +109,5 @@ third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- --bench=10 [--gp
   `git show "f47bc842^:Assets/Scripts/Utils/Scenes/Levels/Level1.cs"` (et `Survival.cs`)
 
 **`hammerAndPlanks`**
-- À porter avec leurs tests : `BoatMotion` (mode élan), `BoatWake`, `FoamParticles`, `SeaWaves` (`game/`) ; `MotionSteering`, `BodyTilt`, `OneEuroFilter` (`gestures/`) ; `RoiTracker`, `PlayerHalo` (`pose/`).
-- À réutiliser : `assets/` (sprites du bateau, mer, écume, pictos, polices, textes) et `assets/shaders/sea.frag`, à convertir en shader Godot.
+- Tout ce qui servait est porté (étape 4) : mouvement, sillage, mer, pilotage par le corps, halo, textes, polices et pictos. À consulter en cas de doute sur un réglage.
 - Réglages du rendu et du pilotage expliqués dans son `README.md`. Ses choix de plateforme (Android, « pas Steam ») ne valent pas ici.

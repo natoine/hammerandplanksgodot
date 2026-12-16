@@ -2,7 +2,7 @@
 
 Un vertical shooter de pirates que l'on pilote avec son corps, sur PC. Le joueur s'installe face à sa webcam et se penche pour diriger son bateau.
 
-> **État du projet : rien n'est jouable.** La version 0.2.0 contient un écran de contrôle, qui affiche la webcam, le squelette détecté et l'inclinaison du buste, et une galerie des sprites du jeu. L'écran de contrôle fonctionne sous Linux et sous Windows. Voir les [mesures](#mesures) et la [feuille de route](#feuille-de-route).
+> **État du projet : le bateau se pilote, mais il n'y a pas encore de niveau.** La version 0.3.0 permet de diriger le bateau sur la mer animée, au clavier, à la manette ou en se penchant devant la webcam. Il n'y a ni ennemi, ni tir, ni récif. Voir les [mesures](#mesures) et la [feuille de route](#feuille-de-route).
 
 ## Vision
 
@@ -23,6 +23,34 @@ Le jeu est développé par NaturalPad. Cette version s'appuie sur deux projets a
 | `Naturalpad-studio/HammerAndPlanks` | Jeu d'origine, Unity 5.6.3. Son build ne fonctionne plus. | Niveaux, ennemis, réglages, dialogues, modèles 3D, textures, sons |
 | `natoine/hammerAndPlanks` | Version Kotlin/libGDX 0.13.0 : un écran où le bateau se pilote, sans combat | Pilotage par le corps, rendu de la mer et de l'écume, sprites du bateau |
 
+## Piloter le bateau
+
+| Touche | Effet |
+|---|---|
+| Flèches gauche et droite | Diriger le bateau, en mode clavier |
+| Stick gauche | Diriger le bateau, en mode manette |
+| Tab, ou clic sur le badge en bas à gauche | Passer du clavier à la manette, puis à la caméra. Le choix est sauvegardé. |
+| R | En mode caméra, refaire la mesure de la posture droite |
+| Échap | Quitter |
+
+En mode caméra, se tenir droit au démarrage : le jeu mesure la posture neutre sur 10 images. Le bateau réagit ensuite au-delà de 3° d'inclinaison, et à fond à 20°. La webcam ne s'allume que dans ce mode.
+
+Par défaut, le bateau a de l'élan : il accélère tant que l'on pousse, puis glisse et revient au centre quand on relâche. Il reste dans un couloir central, large comme la hauteur de l'écran.
+
+## Combattre
+
+Les canons tirent seuls, des deux côtés, sur l'ennemi le plus proche du travers. Ils ne tirent pas droit devant : il faut se décaler pour viser, et bouger pour esquiver.
+
+| Élément | Effet |
+|---|---|
+| Skiff | Tire des boulets cerclés d'orange, 10 points de coque chacun. |
+| Sous-marin | Se devine sous l'eau, où il est intouchable. En surface, il crache des flammes. |
+| Kamikaze | Fonce sur le bateau et explose : 30 points de coque. |
+| Planches | Réparent 5 points de coque. |
+| Tonneaux | Donnent des points, comme les planches. |
+
+Les vagues s'enchaînent et grossissent jusqu'à la défaite. Le temps de jeu s'affiche sous le score et ne compte que le combat. Espace ou le bouton Start mettent en pause et reprennent ; avec le corps, la reprise attend 3 secondes, le temps de se replacer. Après une défaite, Entrée, Espace ou le bouton A relancent la partie ; avec le corps, elle repart seule au bout de 10 secondes. Avec le corps aussi, le combat attend que la posture droite soit mesurée.
+
 ## Décisions
 
 **Validées**
@@ -31,14 +59,14 @@ Le jeu est développé par NaturalPad. Cette version s'appuie sur deux projets a
 - Pilotage par le corps avec InstantHMR.
 - Contenu et assets repris surtout du jeu Unity.
 
-**Proposées**, à revoir si un test les contredit. Testées sous Linux seulement, sauf l'affichage et les sprites, qui ne l'ont pas encore été.
+**Proposées**, à revoir si un test les contredit.
 
 | Sujet | Proposition |
 |---|---|
 | Moteur | Godot 4.8, jeu 2D avec sprites pré-rendus depuis les modèles 3D, en vue 3/4 ; 32 orientations pour ce qui tourne |
 | Langages | GDScript pour la logique, C++ (GDExtension) pour la webcam et l'inférence |
 | Webcam | SDL3. Le `CameraServer` de Godot 4.8 ne fonctionne pas sous Windows. |
-| Inférence | ONNX Runtime, sur processeur par défaut, car il suffit sur les deux PC de test, de justesse sur le portable. Le GPU, par le plugin WebGPU, reste une option. Choix à revoir à l'étape 4, avec un vrai rendu. |
+| Inférence | ONNX Runtime, sur la carte graphique par défaut, avec le plugin WebGPU : sur le portable, le délai est deux fois plus court et le jeu reste aussi fluide. Retour automatique au processeur si la carte ne démarre pas. À vérifier sur des puces graphiques intégrées. |
 | Systèmes | Windows d'abord, Linux pour le développement |
 | Affichage | Paysage 16:9, avec un couloir de jeu central |
 
@@ -78,14 +106,14 @@ PC de développement : Linux, Ryzen 7 9700X, RTX 5070. Modèle `medium-commercia
 
 Sur ce PC, la pose plafonne à **18 Hz**, sous l'objectif de 20 Hz, parce que la webcam ne livrait que 18 images/s au lieu des 30 annoncées. Un autre logiciel obtient la même cadence. La cause probable est le manque de lumière le soir du test, à confirmer en plein jour.
 
-PC portable : Windows, Dell G15 5530, Core i5-13450HX, RTX 3050 6 Go, sur secteur. Même modèle, version exportée 0.1.1, webcam en 640×480 à 30 images/s :
+PC portable : Windows, Dell G15 5530, Core i5-13450HX, RTX 3050 6 Go, sur secteur. Même modèle, jeu 0.3.0 exporté, webcam en 640×480 à 30 images/s :
 
 | Calcul de la pose | Durée par pose | Cadence | Délai de la caméra au jeu (médiane) | Jeu |
 |---|---|---|---|---|
-| Processeur, 4 threads | 47 ms | 21,1 Hz | 69 ms | 120 images/s |
-| GPU, WebGPU | 24 ms | 30,7 Hz | 30 ms | 120 images/s |
+| Processeur, 4 threads | 42 ms | 24,0 Hz | 63 ms | 120 images/s |
+| GPU, WebGPU | 25 ms | 30,9 Hz | 30 ms | 120 images/s |
 
-Un essai précédent, avec la version 0.1.0, donnait les mêmes résultats sur processeur, mais 37 ms, 29,4 Hz et 49 ms sur GPU. La cause de cet écart n'est pas connue. WebGPU choisit seul la puce graphique : on ne sait pas laquelle a servi sur ce portable.
+L'écran de contrôle de la version 0.1.1 donnait presque les mêmes résultats : 47 ms et 21,1 Hz sur processeur, 24 ms et 30,7 Hz sur GPU. La version 0.1.0 était plus lente sur GPU (37 ms, 29,4 Hz), sans cause connue. WebGPU choisit seul la puce graphique : on ne sait pas laquelle a servi sur ce portable.
 
 Inclinaison des épaules, sans filtre, sur trois vidéos de personnes assises en buste. Pour le suivi, l'image est tournée d'un angle connu, jusqu'à 20° de chaque côté :
 
@@ -96,6 +124,8 @@ Inclinaison des épaules, sans filtre, sur trois vidéos de personnes assises en
 
 Tourner l'image n'imite pas un corps qui se penche : un essai avec plusieurs joueurs reste nécessaire. Le premier, sur le PC de développement, est concluant : le point suit le buste sans trembler visiblement.
 
+Rendu du jeu 0.3.0 sans webcam, sur le PC de développement, en 1200×720, version exportée, sans synchronisation verticale : 0,6 ms par image, dont 0,1 ms sur la RTX 5070. Pendant un combat, avec la 0.4.0 en 1280×720 : 0,8 ms, dont 0,1 ms sur la RTX 5070.
+
 ## Feuille de route
 
 | Étape | Contenu | Terminée quand |
@@ -103,8 +133,8 @@ Tourner l'image n'imite pas un corps qui se penche : un essai avec plusieurs jou
 | **1. Documents** (faite) | README, règles de travail, `.gitignore` | Les documents sont relus |
 | **2. Risques** (faite) | Projet Godot et extension C++, webcam et pose affichées dans le jeu, comparaison des modèles | L'inclinaison est stable, avec au moins 20 poses/s et 60 images/s, y compris sous Windows |
 | **3. Assets** (faite) | Rendu des ennemis, bonus, récifs et animaux ; inventaire `ASSETS.md` | Tout s'affiche à la bonne échelle dans une scène Godot |
-| **4. Base jouable** | Mer, bateau, sillage, trois modes de pilotage, calibration, retour caméra, textes fr/en | Le rendu et le pilotage valent ceux de la version Kotlin 0.13.0, et les tests portés passent |
-| **5. Niveau 1** | Tir, dégâts, bonus, ennemis, dialogues, récifs, boss, victoire et défaite | 5 à 10 personnes le finissent avec leur corps et veulent rejouer. On décide alors de continuer ou non. |
+| **4. Base jouable** (faite, manette non essayée) | Mer, bateau, sillage, trois modes de pilotage, calibration, retour caméra, textes fr/en | Le rendu et le pilotage valent ceux de la version Kotlin 0.13.0, et les tests portés passent |
+| **5. Niveau 1** (en cours : 0.4.0 combat et 0.5.0 pause à valider, puis 0.6.0 parcours et 0.7.0 histoire) | Tir, dégâts, bonus, ennemis, dialogues, récifs, arrivée du boss, victoire et défaite | 5 à 10 personnes le finissent avec leur corps et veulent rejouer. On décide alors de continuer ou non. |
 | **6. Survie et démo** | Vagues, score, menus, difficulté, amplitude des gestes, pauses contre la fatigue | Une démo Steam est possible |
 | **7. Contenu complet** | Nouveaux niveaux, équipage, issues non violentes, sauvegarde, musique | À définir |
 | **8. Steam** | Succès, sauvegarde cloud, tests sur des PC et webcams variés, page de vente | Le jeu est sorti |
@@ -122,6 +152,8 @@ L'inventaire détaillé est dans [ASSETS.md](ASSETS.md).
 | `nano`, `tiny`, `small` et `medium` | Usage non commercial seulement, à cause de leurs images d'entraînement. **À ne pas livrer avec le jeu.** |
 | Assets du jeu Unity | Réutilisation confirmée par NaturalPad, sauf pour les éléments ci-dessous |
 | Polices Pirata One et Nunito | SIL Open Font License |
+| Pictos Material Icons | Apache 2.0 |
+| Bruit du shader de la mer (webgl-noise) | MIT |
 
 Certains éléments de l'ancien jeu **ne doivent pas être publiés en l'état** :
 
@@ -141,18 +173,28 @@ python3 scripts/fetch.py                  # Godot, bibliothèques et modèles
 .venv/bin/python scripts/test.py          # tous les tests ; importe aussi le projet Godot
 
 GODOT=third_party/godot/Godot_v4.8-stable_linux.x86_64
-$GODOT --path game                        # écran de contrôle (allume la webcam)
-$GODOT --path game -- --gpu               # pose calculée sur la carte graphique
-$GODOT --path game -- --bench=10          # mesures sur 10 s, puis quitte
-$GODOT --path game --editor               # éditeur
+$GODOT --path game                                    # le jeu
+$GODOT --path game -- --mode=motion --cpu             # corps, pose calculée sur le processeur
+$GODOT --path game -- --mode=motion --bench=10        # mesures du jeu sur 10 s, puis quitte (allume la webcam)
+$GODOT --path game -- --mode=keyboard --bench=10      # mesures sans webcam
+$GODOT --path game -- --diagnostics                   # écran de contrôle : squelette et cadences (allume la webcam)
+$GODOT --path game --editor                           # éditeur
 ```
 
-Autres options de l'écran de contrôle : `--threads=N` et `--camera=N`.
+Options du jeu, après `--`. Elles valent pour un seul lancement :
+
+| Option | Valeurs |
+|---|---|
+| `--mode=` | `keyboard`, `gamepad`, `motion` |
+| `--control=` | `momentum` (élan, par défaut), ou les modes de l'ancien jeu : `position`, `velocity`, `force` |
+| `--speed=` | Vitesse du bateau, de 0 à 1 |
+| `--tilt=` | `shoulders` (buste, par défaut) ou `head` (tête) |
+| `--gpu` (par défaut) ou `--cpu`, `--threads=N`, `--camera=N`, `--bench=SECONDES` | Aussi acceptées par l'écran de contrôle |
 
 **Voir les sprites**, sans webcam :
 
 ```bash
-$GODOT --path game res://gallery/asset_gallery.tscn
+$GODOT --path game -- --gallery
 ```
 
 **Refaire les sprites.** Il faut Blender 5 et les dépôts `HammerAndPlanks` et `hammerAndPlanks` à côté de celui-ci. Compter environ 2 minutes :
@@ -161,6 +203,8 @@ $GODOT --path game res://gallery/asset_gallery.tscn
 .venv/bin/python assets-src/build_sprites.py                 # tout
 .venv/bin/python assets-src/build_sprites.py --only skiff    # un seul modèle
 ```
+
+**Refaire les bruitages** : `.venv/bin/python assets-src/build_sounds.py`.
 
 **Exporter.** Les archives sont créées dans `build/export/`, avec les modèles et les licences :
 
@@ -184,9 +228,10 @@ ffmpeg -f v4l2 -framerate 30 -video_size 640x480 -i /dev/video0 -t 30 recordings
 
 ```
 extension/     extension C++ : webcam (SDL3), inférence (ONNX Runtime), classe PoseTracker pour Godot
-game/          projet Godot : pose/ (inclinaison, filtre), diagnostics/ (écran de contrôle), assets/, sprites/
-               (catalogue), gallery/ (galerie), i18n/, tests/
-assets-src/    fabrication des sprites : catalogue des modèles, rendu Blender, assemblage, tests
+game/          projet Godot : play/ (écran de jeu), input/ (clavier, manette, options), pose/ (pilotage par le corps,
+               halo), boat/ (mouvement), combat/ (règles et affichage du combat), audio/ (bruitages), sea/ (mer), fx/ (écume), sprites/ (catalogue), diagnostics/ (écran de contrôle,
+               mesures), gallery/ (galerie), assets/, i18n/, tests/. main.gd choisit l'écran au lancement.
+assets-src/    fabrication des sprites (catalogue des modèles, rendu Blender, assemblage) et des bruitages, tests
 scripts/       téléchargement, compilation, export, tests, comparaison des modèles
 third_party/, models/, build/   générés, non versionnés
 ```

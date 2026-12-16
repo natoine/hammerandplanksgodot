@@ -49,3 +49,34 @@ SPRITE_PLANKS,Planks,Planches
 SPRITE_REEF,Reef,Récif
 SPRITE_SEAGULL,Seagull,Mouette
 SPRITE_SHARK,Shark,Requin
+PLAY_TITLE,Hammer and Planks,Hammer and Planks
+PLAY_TAGLINE,A pirate shooter you steer with your body,Un shooter de pirates qui se pilote avec le corps
+PLAY_VERSION,Version {version},Version {version}
+INPUT_KEYBOARD,Keyboard (arrow keys),Clavier (flèches)
+INPUT_GAMEPAD,Gamepad,Manette
+INPUT_GAMEPAD_MISSING,No gamepad detected,Manette non détectée
+INPUT_MOTION,Camera,Caméra
+INPUT_SWITCH,Tab: switch mode,Tab : changer de mode
+INPUT_RECALIBRATE,R: set upright posture,R : régler la posture droite
+CAMERA_STARTING,Starting camera...,Démarrage de la caméra...
+CAMERA_DENIED,Camera access denied,Accès à la caméra refusé
+CAMERA_NONE,No camera found,Aucune caméra détectée
+CAMERA_ERROR,Camera error,Erreur de la caméra
+MOTION_LOADING,Loading pose model...,Chargement du modèle de pose...
+MOTION_CALIBRATING,Stand up straight...,Tenez-vous droit...
+MOTION_LEAN_BODY,Lean your upper body to steer,Penchez le buste pour diriger
+MOTION_LEAN_HEAD,Tilt your head to steer,Penchez la tête pour diriger
+MOTION_NO_MODEL,Pose model missing,Modèle de pose absent
+MOTION_ERROR,Pose model error,Erreur du modèle de pose
+HUD_LIFE,Hull,Coque
+HUD_SCORE,Score: {score},Score : {score}
+HUD_TIME,Time: {time},Temps : {time}
+DEFEAT_TITLE,Your ship has sunk!,Votre bateau a coulé !
+DEFEAT_SCORE,Score: {score},Score : {score}
+DEFEAT_RESTART_KEYBOARD,Enter: play again,Entrée : rejouer
+DEFEAT_RESTART_GAMEPAD,A button: play again,Bouton A : rejouer
+DEFEAT_RESTART_SOON,New game in {seconds} s,Nouvelle partie dans {seconds} s
+PAUSE_TITLE,Paused,Pause
+PAUSE_RESUME_KEYBOARD,Space: resume,Espace : reprendre
+PAUSE_RESUME_GAMEPAD,Start button: resume,Bouton Start : reprendre
+PAUSE_COUNTDOWN,Resuming in {seconds} s,Reprise dans {seconds} s

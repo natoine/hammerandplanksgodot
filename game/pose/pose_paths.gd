@@ -6,7 +6,7 @@ const NETWORK := "instanthmr-medium-commercial.onnx"
 const BODY := "mhr-body.onnx"
 
 
-static func tracker_options(prefer_gpu := false, threads := 4) -> Dictionary:
+static func tracker_options(prefer_gpu := true, threads := 4) -> Dictionary:
 	var exported := OS.has_feature("template")
 	var executable_dir := OS.get_executable_path().get_base_dir()
 	var libraries := executable_dir if exported else ProjectSettings.globalize_path("res://addons/hap_pose/bin")

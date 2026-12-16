@@ -1,6 +1,6 @@
 extends Control
-## Scène de contrôle de l'étape 2 : webcam en miroir, squelette, inclinaison et mesures.
-## Options après `--` : --gpu, --threads=N, --camera=N, --bench=SECONDES (affiche un bilan JSON puis quitte).
+## Écran de contrôle (option --diagnostics) : webcam en miroir, squelette, inclinaison et mesures.
+## Options après `--` : --gpu|--cpu, --threads=N, --camera=N, --bench=SECONDES (affiche un bilan JSON puis quitte).
 
 const BONES: Array[Vector2i] = [
 	Vector2i(5, 6), Vector2i(5, 7), Vector2i(7, 62), Vector2i(6, 8), Vector2i(8, 41),
@@ -24,13 +24,10 @@ var _pose := {}
 var _raw_tilt := NAN
 var _tilt := NAN
 var _neutral := 0.0
-var _gpu := false
+var _gpu := true
 var _threads := 4
 var _camera := 0
 var _deltas := PackedFloat32Array()
-var _bench_seconds := 0.0
-var _bench_left := 0.0
-var _bench_ages := PackedFloat32Array()
 
 @onready var _view: Control = %View
 @onready var _status: Label = %Status
@@ -42,13 +39,14 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument == "--gpu":
 			_gpu = true
+		elif argument == "--cpu":
+			_gpu = false
 		elif argument.begins_with("--threads="):
 			_threads = argument.get_slice("=", 1).to_int()
 		elif argument.begins_with("--camera="):
 			_camera = argument.get_slice("=", 1).to_int()
 		elif argument.begins_with("--bench="):
-			_bench_seconds = argument.get_slice("=", 1).to_float()
-			_bench_left = _bench_seconds
+			add_child(Bench.new(argument.get_slice("=", 1).to_float(), _tracker))
 	_view.draw.connect(_draw_view)
 	_start()
 
@@ -86,12 +84,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_read_tracker()
 	_deltas.append(delta)
-	if _bench_seconds <= 0.0 and _deltas.size() > 300:
+	if _deltas.size() > 300:
 		_deltas = _deltas.slice(-300)
 	_update_labels()
 	_view.queue_redraw()
-	if _bench_seconds > 0.0:
-		_update_bench(delta)
 
 
 func _read_tracker() -> void:
@@ -110,8 +106,6 @@ func _read_tracker() -> void:
 	if _pose.sequence == _pose_sequence:
 		return
 	_pose_sequence = _pose.sequence
-	if _bench_seconds > 0.0:
-		_bench_ages.append(_pose.age)
 	_raw_tilt = BodyTilt.lateral_deg(_pose.joints_3d)
 	_tilt = NAN if is_nan(_raw_tilt) \
 			else _filter.filter(_raw_tilt - _neutral, Time.get_ticks_usec() / 1e6 - _pose.age)
@@ -127,7 +121,7 @@ func _update_labels() -> void:
 	var s := _tracker.get_stats()
 	_stats.text = tr("DIAG_STATS").format({
 		"fps": "%d" % Engine.get_frames_per_second(),
-		"low": "%d" % _low_fps(),
+		"low": "%d" % Bench.low_fps(_deltas),
 		"camera_hz": "%.0f" % s.camera_hz,
 		"camera_format": s.camera_format,
 		"pose_hz": "%.0f" % s.pose_hz,
@@ -137,15 +131,6 @@ func _update_labels() -> void:
 	})
 	if s.gpu_fallback:
 		_stats.text += "\n" + tr("DIAG_FALLBACK").format({"reason": s.gpu_fallback})
-
-
-## Cadence correspondant au 99e centile des durées d'image.
-func _low_fps() -> float:
-	if _deltas.is_empty():
-		return 0.0
-	var sorted := _deltas.duplicate()
-	sorted.sort()
-	return 1.0 / maxf(sorted[int((sorted.size() - 1) * 0.99)], 1e-6)
 
 
 func _draw_view() -> void:
@@ -168,27 +153,3 @@ func _draw_view() -> void:
 		var x := clampf(_tilt / MAX_TILT, -1.0, 1.0) * area.size.x * 0.45
 		_view.draw_line(center - Vector2(area.size.x * 0.45, 0), center + Vector2(area.size.x * 0.45, 0), Color.WHITE, 2.0)
 		_view.draw_circle(center + Vector2(x, 0), 12.0, ACCENT)
-
-
-func _update_bench(delta: float) -> void:
-	var status := _tracker.get_status()
-	if status > PoseTracker.RUNNING:
-		printerr(tr(STATUS_KEYS[status]), " : ", _tracker.get_error())
-		get_tree().quit(1)
-	elif status == PoseTracker.RUNNING:
-		if _bench_left == _bench_seconds:
-			_deltas.clear() # le démarrage ne compte pas
-			_bench_ages.clear()
-		_bench_left -= delta
-		if _bench_left <= 0.0:
-			_bench_ages.sort()
-			var report := _tracker.get_stats()
-			report["game_fps"] = _deltas.size() / _bench_seconds
-			report["game_fps_low_1pct"] = _low_fps()
-			report["poses"] = _bench_ages.size()
-			report["pose_age_ms_median"] = _bench_ages[_bench_ages.size() / 2] * 1000.0
-			report["os"] = OS.get_name()
-			report["processor"] = OS.get_processor_name()
-			report["display_adapter"] = RenderingServer.get_video_adapter_name()
-			print(JSON.stringify(report))
-			get_tree().quit()

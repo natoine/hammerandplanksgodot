@@ -1,0 +1,434 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://play/play.gd" id="play"]
+[ext_resource type="Script" path="res://sea/sea.gd" id="sea"]
+[ext_resource type="Script" path="res://fx/boat_wake.gd" id="wake"]
+[ext_resource type="Script" path="res://play/mode_badge.gd" id="badge"]
+[ext_resource type="Script" path="res://play/camera_panel.gd" id="camera"]
+[ext_resource type="Shader" path="res://play/camera_panel.gdshader" id="camera_shader"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="pirata"]
+
+[ext_resource type="Script" path="res://combat/fleet_view.gd" id="fleet"]
+[ext_resource type="Script" path="res://combat/battle_fx.gd" id="fx"]
+[ext_resource type="Script" path="res://play/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://play/defeat_panel.gd" id="defeat"]
+[ext_resource type="Script" path="res://play/pause_panel.gd" id="pause"]
+[ext_resource type="Script" path="res://audio/sound_bank.gd" id="sounds"]
+
+[sub_resource type="LabelSettings" id="title"]
+font = ExtResource("pirata")
+font_size = 72
+font_color = Color(0.957, 0.89, 0.71, 1)
+outline_size = 6
+outline_color = Color(0.231, 0.141, 0.078, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="LabelSettings" id="tagline"]
+font_size = 26
+outline_size = 4
+outline_color = Color(0.231, 0.141, 0.078, 1)
+
+[sub_resource type="StyleBoxFlat" id="badge_box"]
+bg_color = Color(0.04, 0.08, 0.16, 0.75)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="camera_box"]
+bg_color = Color(0.04, 0.08, 0.16, 0.85)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.957, 0.89, 0.71, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="ShaderMaterial" id="camera_material"]
+shader = ExtResource("camera_shader")
+
+[sub_resource type="StyleBoxFlat" id="life_back"]
+bg_color = Color(0.04, 0.08, 0.16, 0.75)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.957, 0.89, 0.71, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="life_fill"]
+resource_local_to_scene = true
+bg_color = Color(0.45, 0.78, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.957, 0.89, 0.71, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="defeat_box"]
+bg_color = Color(0.04, 0.08, 0.16, 0.88)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.957, 0.89, 0.71, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 48.0
+content_margin_top = 28.0
+content_margin_right = 48.0
+content_margin_bottom = 32.0
+
+[node name="Play" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("play")
+
+[node name="Sea" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.078, 0.129, 0.239, 1)
+script = ExtResource("sea")
+
+[node name="Wake" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("wake")
+
+[node name="Fleet" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("fleet")
+
+[node name="BattleFx" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("fx")
+
+[node name="Sounds" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("sounds")
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 105.0
+text = "PLAY_TITLE"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 108.0
+offset_bottom = 146.0
+text = "PLAY_TAGLINE"
+label_settings = SubResource("tagline")
+horizontal_alignment = 1
+
+[node name="Interface" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Badge" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -80.0
+offset_right = 270.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("badge_box")
+script = ExtResource("badge")
+
+[node name="Row" type="HBoxContainer" parent="Interface/Badge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Interface/Badge/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="Interface/Badge/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Mode" type="Label" parent="Interface/Badge/Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+
+[node name="MotionStatus" type="Label" parent="Interface/Badge/Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.957, 0.89, 0.71, 1)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Switch" type="Label" parent="Interface/Badge/Row/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+text = "INPUT_SWITCH"
+autowrap_mode = 3
+
+[node name="Recalibrate" type="Label" parent="Interface/Badge/Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+text = "INPUT_RECALIBRATE"
+autowrap_mode = 3
+
+[node name="CameraPanel" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -232.0
+offset_right = -20.0
+offset_bottom = -44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("camera_box")
+script = ExtResource("camera")
+
+[node name="Image" type="TextureRect" parent="Interface/CameraPanel"]
+unique_name_in_owner = true
+material = SubResource("camera_material")
+custom_minimum_size = Vector2(240, 180)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Message" type="VBoxContainer" parent="Interface/CameraPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 180)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="MessageIcon" type="TextureRect" parent="Interface/CameraPanel/Message"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 4
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MessageText" type="Label" parent="Interface/CameraPanel/Message"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Version" type="Label" parent="Interface"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="Hud" type="Control" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 70.0
+mouse_filter = 2
+script = ExtResource("hud")
+
+[node name="LifeTitle" type="Label" parent="Interface/Hud"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 270.0
+offset_bottom = 44.0
+text = "HUD_LIFE"
+label_settings = SubResource("tagline")
+
+[node name="Life" type="ProgressBar" parent="Interface/Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 270.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("life_back")
+theme_override_styles/fill = SubResource("life_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Score" type="Label" parent="Interface/Hud"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 50.0
+label_settings = SubResource("tagline")
+horizontal_alignment = 2
+
+[node name="Clock" type="Label" parent="Interface/Hud"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 52.0
+offset_right = -20.0
+offset_bottom = 88.0
+label_settings = SubResource("tagline")
+horizontal_alignment = 2
+
+[node name="Defeat" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("defeat_box")
+script = ExtResource("defeat")
+
+[node name="Lines" type="VBoxContainer" parent="Interface/Defeat"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DefeatTitle" type="Label" parent="Interface/Defeat/Lines"]
+layout_mode = 2
+text = "DEFEAT_TITLE"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="Interface/Defeat/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("tagline")
+horizontal_alignment = 1
+
+[node name="FinalTime" type="Label" parent="Interface/Defeat/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("tagline")
+horizontal_alignment = 1
+
+[node name="RestartHint" type="Label" parent="Interface/Defeat/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("tagline")
+horizontal_alignment = 1
+
+[node name="Pause" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("defeat_box")
+script = ExtResource("pause")
+
+[node name="Lines" type="VBoxContainer" parent="Interface/Pause"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="Interface/Pause/Lines"]
+layout_mode = 2
+text = "PAUSE_TITLE"
+label_settings = SubResource("title")
+horizontal_alignment = 1
+
+[node name="ResumeHint" type="Label" parent="Interface/Pause/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("tagline")
+horizontal_alignment = 1

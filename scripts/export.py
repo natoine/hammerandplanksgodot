@@ -27,13 +27,17 @@ LICENSES = {
     "WebGPU-ThirdParty.txt": THIRD / "webgpu-ep-linux/onnxruntime_ep_webgpu-0.6.0.dist-info/licenses/ThirdPartyNotices.txt",
     "SDL3.txt": THIRD / "sdl3-source/SDL3-3.4.22/LICENSE.txt",
     "godot-cpp.txt": THIRD / "godot-cpp/LICENSE.md",
+    "Nunito-OFL.txt": ROOT / "game/assets/fonts/Nunito-OFL.txt",
+    "PirataOne-OFL.txt": ROOT / "game/assets/fonts/PirataOne-OFL.txt",
+    "MaterialIcons-Apache.txt": ROOT / "game/assets/ui/MaterialIcons-LICENSE.txt",
+    "webgl-noise-MIT.txt": ROOT / "game/sea/webgl-noise-LICENSE.txt",
 }
-# Mesures automatiques : processeur puis carte graphique.
+# Mesures automatiques du jeu piloté par le corps : processeur puis carte graphique.
 MEASURE_BAT = """@echo off
 cd /d "%~dp0"
 echo Webcam allumee pendant environ 40 secondes. Placez-vous face a elle.
-HammerAndPlanks.console.exe -- --bench=15 > mesures-processeur.txt 2>&1
-HammerAndPlanks.console.exe -- --bench=15 --gpu > mesures-carte-graphique.txt 2>&1
+HammerAndPlanks.console.exe -- --mode=motion --bench=15 --cpu > mesures-processeur.txt 2>&1
+HammerAndPlanks.console.exe -- --mode=motion --bench=15 --gpu > mesures-carte-graphique.txt 2>&1
 type mesures-processeur.txt mesures-carte-graphique.txt
 pause
 """
