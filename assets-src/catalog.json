@@ -1,0 +1,1161 @@
+{
+ "render": {
+  "px_per_unit": 96,
+  "tilt_deg": 35,
+  "sea_level": 0.14,
+  "underwater_alpha": 0.25,
+  "samples": 256
+ },
+ "player": {
+  "prefix": "boat_player_34",
+  "angles": 32,
+  "px_per_unit": 128.9,
+  "origin": [0, 35.0]
+ },
+ "items": [
+  {
+   "name": "skiff",
+   "group": "enemies",
+   "angles": 32,
+   "sea_level": -0.05,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Skiff/Boat_ennemy_01.fbx",
+     "textures": [
+      "Textures/Boat_ennemy_01.png"
+     ],
+     "import_scale": 0.07,
+     "scale": 1.2
+    },
+    {
+     "file": "GameplayObjects/Enemies/Skiff/Boat_ennemy_01_Voile.fbx",
+     "textures": [
+      "Textures/Boat_ennemy_01_voile.png"
+     ],
+     "import_scale": 0.07,
+     "scale": 1.2,
+     "offset": [0, -0.042, 0.012],
+     "double_sided": true
+    }
+   ]
+  },
+  {
+   "name": "kamikaze",
+   "group": "enemies",
+   "angles": 32,
+   "sea_level": -0.04,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Kamikaze/Boat_radeau.fbx",
+     "textures": [
+      "Textures/Boat_radeau.png"
+     ],
+     "import_scale": 0.15
+    },
+    {
+     "file": "GameplayObjects/Enemies/Addon_002.fbx",
+     "textures": [
+      "Textures/Element_004_color_01.png"
+     ],
+     "import_scale": 0.15,
+     "offset": [0, -0.0239, -0.1969]
+    },
+    {
+     "file": "GameplayObjects/Enemies/Kamikaze/Boat_radeau_Voile.fbx",
+     "textures": [
+      "Textures/Boat_radeau_voile.png"
+     ],
+     "import_scale": 0.15,
+     "offset": [0.005, -0.028, -0.19],
+     "double_sided": true
+    }
+   ]
+  },
+  {
+   "name": "fireship",
+   "group": "enemies",
+   "angles": 32,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_texture_sail.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane014",
+     "matrix": [
+      [0.0715, 0.0041, -0.3878, -0.1236],
+      [-0.0344, 0.2554, -0.0, 0.9046],
+      [0.3863, 0.022, 0.0718, 0.7151]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    },
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_texture_sail.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane013",
+     "matrix": [
+      [0.0, -0.0, -0.65, 0.077],
+      [-0.0567, 0.4209, -0.0, 1.0104],
+      [0.6475, 0.0368, 0.0, 0.075]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    },
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_unwrap_dragon.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane012",
+     "matrix": [
+      [-0.0, -0.4265, -0.0, 0.0059],
+      [0.0, -0.0, 0.5206, 0.5435],
+      [-0.65, 0.0, 0.0, 1.5356]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    },
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_texture_sail.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane011",
+     "matrix": [
+      [0.0715, 0.0041, -0.3878, -0.125],
+      [-0.0344, 0.2554, -0.0, 0.9046],
+      [0.3863, 0.022, 0.0718, 0.7151]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    },
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_texture_sail.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane009",
+     "matrix": [
+      [0.0, -0.0, -0.65, 0.0746],
+      [-0.0567, 0.4209, -0.0, 1.0104],
+      [0.6475, 0.0368, 0.0, 0.075]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    },
+    {
+     "file": "GameplayObjects/Enemies/Fireship/Boat_dragon.FBX",
+     "textures": [
+      "Textures/Boat_dragon_unwrap_corpse.psd"
+     ],
+     "import_scale": 0.03,
+     "mesh": "Plane001",
+     "matrix": [
+      [-0.0, -0.65, -0.0, 0.0059],
+      [0.0, -0.0, 0.65, 0.325],
+      [-0.65, 0.0, 0.0, -0.55]
+     ],
+     "double_sided": true,
+     "brightness": 1.7
+    }
+   ]
+  },
+  {
+   "name": "merchant",
+   "group": "enemies",
+   "angles": 32,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Merchant/Boat_006.fbx",
+     "textures": [
+      "Textures/Boat_006_boat_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Boat_006_boat_mdl"
+    },
+    {
+     "file": "GameplayObjects/Enemies/Merchant/Boat_006.fbx",
+     "textures": [
+      "Textures/Boat_006_voile_color_01.png",
+      "Textures/Boat_005_boat_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Boat_006_voile_mdl",
+     "double_sided": true
+    }
+   ]
+  },
+  {
+   "name": "submarine",
+   "group": "enemies",
+   "angles": 32,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Submarine/Boat_007.fbx",
+     "textures": [
+      "Textures/Boat_007_boat_color_01.png"
+     ],
+     "import_scale": 0.5,
+     "offset": [-0.015, 0.08, -0.035]
+    }
+   ]
+  },
+  {
+   "name": "boss",
+   "group": "enemies",
+   "angles": 32,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Boss/Boat_boss_lvl01.fbx",
+     "textures": [
+      "Textures/Boat_boss_lvl01.png"
+     ],
+     "import_scale": 0.1,
+     "scale": 1.5
+    },
+    {
+     "file": "GameplayObjects/Enemies/Boss/Boat_boss_lvl01_Voile.fbx",
+     "textures": [
+      "Textures/Boat_boss_lvl01_voile.png"
+     ],
+     "import_scale": 0.1,
+     "scale": 1.5,
+     "double_sided": true
+    }
+   ]
+  },
+  {
+   "name": "mine",
+   "group": "enemies",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Mine/Mine.fbx",
+     "textures": [
+      "Textures/Mine.png"
+     ],
+     "import_scale": 0.2,
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "name": "platform_1",
+   "group": "enemies",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Platform/Boat_008.fbx",
+     "textures": [
+      "Textures/Boat_008_boat_color_01.png"
+     ],
+     "import_scale": 0.5,
+     "mesh": "Tower_mdl_01",
+     "matrix": [
+      [-1, 0, 0, 0],
+      [0, 1, 0, -1],
+      [0, 0, -1, 0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "platform_2",
+   "group": "enemies",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Platform/Boat_008.fbx",
+     "textures": [
+      "Textures/Boat_008_boat_color_01.png"
+     ],
+     "import_scale": 0.5,
+     "mesh": "Tower_mdl_04",
+     "offset": [0, -1, 0]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_1",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_1",
+     "matrix": [
+      [2.0, 0.0, 0.0, 0.0],
+      [0.0, 3.0, 0.0, 0.0],
+      [0.0, 0.0, 2.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_2",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_2",
+     "matrix": [
+      [2.0, 0.0, 0.0, 0.0],
+      [0.0, 3.0, 0.0, 0.0],
+      [0.0, 0.0, 2.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_3",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_3",
+     "matrix": [
+      [1.0, 0.0, 0.0, 0.0],
+      [0.0, 3.0, 0.0, 0.0],
+      [0.0, 0.0, 1.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_7",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_7",
+     "matrix": [
+      [2.3, 0.0, 0.0, 0.0],
+      [0.0, 3.9, 0.0, 0.0],
+      [0.0, 0.0, 2.3, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_8",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_8",
+     "matrix": [
+      [2.2, 0.0, 0.0, 0.0],
+      [0.0, 3.0, 0.0, 0.0],
+      [0.0, 0.0, 2.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_small_12",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_12",
+     "matrix": [
+      [0.9, 0.0, 0.0, 0.0],
+      [0.0, 3.0, 0.0, 0.0],
+      [0.0, 0.0, 0.9, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_1",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_1",
+     "matrix": [
+      [3.4, 0.0, 0.0, 0.0],
+      [0.0, 4.0, 0.0, 0.0],
+      [0.0, 0.0, 3.4, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_2",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_2",
+     "matrix": [
+      [3.4, 0.0, 0.0, 0.0],
+      [0.0, 4.0, 0.0, 0.0],
+      [0.0, 0.0, 3.4, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_3",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_3",
+     "matrix": [
+      [1.7, 0.0, 0.0, 0.0],
+      [0.0, 4.0, 0.0, 0.0],
+      [0.0, 0.0, 1.7, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_7",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_7",
+     "matrix": [
+      [3.91, 0.0, 0.0, 0.0],
+      [0.0, 5.2, 0.0, 0.0],
+      [0.0, 0.0, 3.91, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_8",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_8",
+     "matrix": [
+      [3.74, 0.0, 0.0, 0.0],
+      [0.0, 4.0, 0.0, 0.0],
+      [0.0, 0.0, 3.4, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_medium_12",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_12",
+     "matrix": [
+      [1.53, 0.0, 0.0, 0.0],
+      [0.0, 4.0, 0.0, 0.0],
+      [0.0, 0.0, 1.53, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_1",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_1",
+     "matrix": [
+      [6.0, 0.0, 0.0, 0.0],
+      [0.0, 5.5, 0.0, 0.0],
+      [0.0, 0.0, 6.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_2",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_2",
+     "matrix": [
+      [6.0, 0.0, 0.0, 0.0],
+      [0.0, 5.5, 0.0, 0.0],
+      [0.0, 0.0, 6.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_3",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_3",
+     "matrix": [
+      [3.0, 0.0, 0.0, 0.0],
+      [0.0, 5.5, 0.0, 0.0],
+      [0.0, 0.0, 3.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_7",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_7",
+     "matrix": [
+      [6.9, 0.0, 0.0, 0.0],
+      [0.0, 7.15, 0.0, 0.0],
+      [0.0, 0.0, 6.9, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_8",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_8",
+     "matrix": [
+      [6.6, 0.0, 0.0, 0.0],
+      [0.0, 5.5, 0.0, 0.0],
+      [0.0, 0.0, 6.0, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "iceberg_big_12",
+   "group": "icebergs",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Enemies/Iceberg/Element_008.fbx",
+     "textures": [
+      "Textures/Element_icebergs_color_01.png"
+     ],
+     "import_scale": 0.1,
+     "mesh": "Iceberg_12",
+     "matrix": [
+      [2.7, 0.0, 0.0, 0.0],
+      [0.0, 5.5, 0.0, 0.0],
+      [0.0, 0.0, 2.7, 0.0]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "barrel",
+   "group": "bonuses",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Barrel_001.fbx",
+     "textures": [
+      "Textures/Element_004_color_02.png"
+     ],
+     "import_scale": 0.2
+    }
+   ]
+  },
+  {
+   "name": "treasure",
+   "group": "bonuses",
+   "angles": 1,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Treasure_001.fbx",
+     "textures": [
+      "Textures/Boat_player.png"
+     ],
+     "import_scale": 0.3
+    }
+   ]
+  },
+  {
+   "name": "coin",
+   "group": "bonuses",
+   "angles": 32,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Bonus_piece.fbx",
+     "textures": [
+      "Textures/Bonus_piece_texture.png"
+     ],
+     "import_scale": 0.2
+    }
+   ]
+  },
+  {
+   "name": "planks_01",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_01.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_02",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_02.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_03",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_03.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_04",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_04.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_05",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_05.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_06",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_06.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_07",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_07.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_08",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_08.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "planks_09",
+   "group": "bonuses",
+   "angles": 1,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Bonuses/Resources/PlanksModels/Bonus_planks_09.fbx",
+     "import_scale": 0.1,
+     "color": [0.3, 0.155, 0.065]
+    }
+   ]
+  },
+  {
+   "name": "reef_01",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Recifs2/Obstacle_003_01.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_02",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_02.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_03",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_03.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_04",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_04.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_05",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_05.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_06",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_06.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_07",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_07.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_08",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_08.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_09",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_09.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_10",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_10.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_11",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_11.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_12",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_12.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_13",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_13.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_14",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_14.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_15",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_15.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_16",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_16.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_17",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_17.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_18",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_18.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_19",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_19.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "reef_20",
+   "group": "reefs",
+   "angles": 1,
+   "underwater_alpha": 0.6,
+   "fade_depth": 0.16,
+   "parts": [
+    {
+     "file": "GameplayObjects/Obstacles/Obstacle_003_20.fbx",
+     "textures": [
+      "Textures/Obstacle_003_color_01.png"
+     ],
+     "import_scale": 2.0
+    }
+   ]
+  },
+  {
+   "name": "seagull",
+   "group": "animals",
+   "angles": 32,
+   "floating": false,
+   "parts": [
+    {
+     "file": "GameplayObjects/Critters/Element_mouette.fbx",
+     "textures": [
+      "Textures/Element_mouette_color_01.png"
+     ],
+     "import_scale": 1.0,
+     "scale": 0.2,
+     "double_sided": true
+    }
+   ]
+  },
+  {
+   "name": "shark",
+   "group": "animals",
+   "angles": 32,
+   "underwater_alpha": 0.5,
+   "parts": [
+    {
+     "file": "GameplayObjects/Critters/Element_shark.fbx",
+     "textures": [
+      "Textures/Element_shark_color_01.png"
+     ],
+     "import_scale": 0.15,
+     "scale": 0.7,
+     "offset": [0, 0, 0.2273],
+     "posed": false
+    }
+   ]
+  }
+ ]
+}

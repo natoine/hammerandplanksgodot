@@ -44,8 +44,9 @@ Les deux derniers ne diffèrent que par la casse : vérifier le chemin avant cha
 ```bash
 python3 scripts/fetch.py [dev models compare windows]   # dépendances épinglées dans scripts/dependencies.json
 .venv/bin/python scripts/build.py [--platform windows] [--release]
-.venv/bin/python scripts/test.py                        # tout : Python, C++, Godot
+.venv/bin/python scripts/test.py                        # tout : Python, sprites, C++, Godot
 .venv/bin/python scripts/export.py windows|linux        # build/export/*.zip
+.venv/bin/python assets-src/build_sprites.py [--only NOM]  # sprites, avec Blender
 third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- --bench=10 [--gpu] [--threads=N]
 ```
 
@@ -71,8 +72,14 @@ third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- --bench=10 [--gp
 - La webcam de ce PC livre 18 images/s au lieu de 30 (constaté le soir, aussi avec ffmpeg) : ce n'est pas un défaut du code.
 
 **Blender 5.0.1**
-- `bpy.ops.import_scene.fbx` plante. Dans notre copie de `render_boat.py`, utiliser `bpy.ops.wm.fbx_import`.
-- Orientations et textures à ajuster selon les modèles : le brûlot sort de profil et très sombre. `Obstacle_003_02.fbx` sort vide, cause inconnue.
+- `bpy.ops.import_scene.fbx` plante : utiliser `bpy.ops.wm.fbx_import`.
+- Placer les pièces d'après les prefabs Unity (`assets-src/catalog.json`), pas d'après le FBX seul : le brûlot et les voiles y sont décalés, tournés ou redimensionnés.
+- Les modèles font parfois quelques millimètres : garder la caméra loin et `clip_start` petit, sinon l'image est vide.
+
+**Sprites**
+- Vue 3/4 pour tout, choix de l'utilisateur. Ne jamais faire pivoter une image 3/4 de plus d'un demi-pas : passer par `SpriteCatalog.set_heading`.
+- Image 0 : proue vers le haut ; les suivantes tournent dans le sens inverse des aiguilles d'une montre. Le centre de l'image est la position dans le jeu (`origin` pour le joueur).
+- Tout fichier ajouté dans `game/assets` doit figurer dans `ASSETS.md` (testé). Activer les mipmaps dans son `.import`.
 
 **Ancien jeu Unity**
 - Ne pas chercher à le lancer : build cassé, sous-modules vides.

@@ -1,0 +1,684 @@
+{
+ "barrel": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 72,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "boss": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 720,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "coin": {
+  "group": "bonuses",
+  "frames": 32,
+  "columns": 8,
+  "size": 144,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "fireship": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 352,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_1": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 488,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_12": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 496,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_2": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 432,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_3": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 656,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_7": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 552,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_big_8": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 520,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_1": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 304,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_12": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 288,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_2": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 256,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_3": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 376,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_7": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 344,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_medium_8": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 320,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_1": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 200,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_12": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 192,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_2": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 168,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_3": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 232,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_7": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 232,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "iceberg_small_8": {
+  "group": "icebergs",
+  "frames": 1,
+  "columns": 1,
+  "size": 208,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "kamikaze": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 192,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "merchant": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 768,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "mine": {
+  "group": "enemies",
+  "frames": 1,
+  "columns": 1,
+  "size": 88,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_01": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 96,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_02": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 96,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_03": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 96,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_04": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 120,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_05": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 112,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_06": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 96,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_07": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 112,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_08": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 112,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "planks_09": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 112,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "platform_1": {
+  "group": "enemies",
+  "frames": 1,
+  "columns": 1,
+  "size": 568,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "platform_2": {
+  "group": "enemies",
+  "frames": 1,
+  "columns": 1,
+  "size": 304,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "player": {
+  "group": "player",
+  "frames": 32,
+  "columns": 8,
+  "size": 512,
+  "px_per_unit": 128.9,
+  "origin": [
+   0,
+   35.0
+  ]
+ },
+ "reef_01": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_02": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_03": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_04": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_05": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 256,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_06": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_07": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_08": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_09": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 272,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_10": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_11": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_12": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_13": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_14": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_15": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 272,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_16": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 256,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_17": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_18": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 280,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_19": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "reef_20": {
+  "group": "reefs",
+  "frames": 1,
+  "columns": 1,
+  "size": 240,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "seagull": {
+  "group": "animals",
+  "frames": 32,
+  "columns": 8,
+  "size": 96,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "shark": {
+  "group": "animals",
+  "frames": 32,
+  "columns": 8,
+  "size": 120,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "skiff": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 312,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "submarine": {
+  "group": "enemies",
+  "frames": 32,
+  "columns": 8,
+  "size": 248,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ },
+ "treasure": {
+  "group": "bonuses",
+  "frames": 1,
+  "columns": 1,
+  "size": 72,
+  "px_per_unit": 96,
+  "origin": [
+   0,
+   0
+  ]
+ }
+}

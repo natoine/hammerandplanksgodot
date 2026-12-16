@@ -6,6 +6,25 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-16 — Sprites de l'ancien jeu
+
+### Added
+
+- 62 sprites en vue 3/4, à la même échelle : bateau du joueur, 6 bateaux ennemis et boss, mine, plateformes, icebergs, bonus, 20 récifs, mouette et requin. Ce qui tourne a 32 orientations.
+- `assets-src/` : rendu automatique des modèles Unity avec Blender, placés comme dans leurs prefabs d'origine.
+- Galerie des sprites dans Godot, en français et en anglais, et `SpriteCatalog` pour les poser et les orienter.
+- `ASSETS.md` : origine, droits et état de chaque asset, vérifiés par un test.
+- Texture de la mer et planche d'écume, reprises de la version Kotlin.
+
+### Fixed
+
+- `Obstacle_003_02.fbx` sortait vide : le modèle, minuscule, était trop près de la caméra du script.
+
+### Journal des demandes
+
+- `2026-12-16 | En tant que joueur, je veux retrouver les ennemis, bonus, récifs et animaux de l'ancien jeu, à la bonne échelle, afin de reconnaître son univers | assets-src/, game/assets/, game/sprites/, game/gallery/, game/i18n/texts.csv, game/tests/, scripts/test.py, ASSETS.md, README.md, CLAUDE.md, CHANGELOG.md`
+- `2026-12-16 | En tant que joueur, je veux voir tous les objets en vue 3/4, comme mon bateau, afin de percevoir leur volume | assets-src/catalog.json, assets-src/blender/render_sprites.py`
+
 ## [0.1.1] — 2026-12-16 — Correction de la DLL Windows
 
 ### Fixed

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lance tous les tests : scripts Python, calculs C++, puis projet Godot (extension compilée requise)."""
+"""Lance tous les tests : scripts Python, sprites, calculs C++, puis projet Godot (extension compilée requise)."""
 from __future__ import annotations
 
 import subprocess
@@ -18,6 +18,7 @@ def run(title: str, *args: object) -> bool:
 
 def main() -> int:
     ok = run("Scripts", sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests")
+    ok &= run("Sprites", sys.executable, "-m", "unittest", "discover", "-s", "assets-src/tests")
     with tempfile.TemporaryDirectory() as tmp:
         binary = Path(tmp) / "test_pose_math"
         ok &= run("C++ : compilation", "g++", "-std=c++20", "-Wall", "-Wextra", "-Werror",

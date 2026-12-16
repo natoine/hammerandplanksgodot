@@ -23,3 +23,29 @@ DIAG_STATUS_NO_CAMERA,No camera found,Aucune caméra trouvée
 DIAG_STATUS_CAMERA_DENIED,Camera access denied,Accès à la caméra refusé
 DIAG_STATUS_CAMERA_ERROR,Camera error,Erreur de la caméra
 DIAG_STATUS_MODEL_ERROR,Pose model error,Erreur du modèle de pose
+GALLERY_TITLE,{group} ({page}/{pages}),{group} ({page}/{pages})
+GALLERY_HELP,"Left and right arrows: change page   Esc: quit","Flèches gauche et droite : changer de page   Échap : quitter"
+GROUP_ENEMIES,Enemies,Ennemis
+GROUP_ICEBERGS,Icebergs,Icebergs
+GROUP_BONUSES,Bonuses,Bonus
+GROUP_REEFS,Reefs,Récifs
+GROUP_ANIMALS,Animals,Animaux
+SPRITE_PLAYER,Player,Joueur
+SPRITE_SKIFF,Skiff,Skiff
+SPRITE_KAMIKAZE,Kamikaze,Kamikaze
+SPRITE_FIRESHIP,Fireship,Brûlot
+SPRITE_MERCHANT,Merchant ship,Navire marchand
+SPRITE_SUBMARINE,Submarine,Sous-marin
+SPRITE_BOSS,Boss,Boss
+SPRITE_MINE,Mine,Mine
+SPRITE_PLATFORM,Platform,Plateforme
+SPRITE_ICEBERG_SMALL,Small iceberg,Petit iceberg
+SPRITE_ICEBERG_MEDIUM,Medium iceberg,Iceberg moyen
+SPRITE_ICEBERG_BIG,Big iceberg,Grand iceberg
+SPRITE_BARREL,Barrel,Tonneau
+SPRITE_TREASURE,Treasure,Trésor
+SPRITE_COIN,Coin,Pièce
+SPRITE_PLANKS,Planks,Planches
+SPRITE_REEF,Reef,Récif
+SPRITE_SEAGULL,Seagull,Mouette
+SPRITE_SHARK,Shark,Requin

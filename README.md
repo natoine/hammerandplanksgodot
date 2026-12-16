@@ -2,7 +2,7 @@
 
 Un vertical shooter de pirates que l'on pilote avec son corps, sur PC. Le joueur s'installe face à sa webcam et se penche pour diriger son bateau.
 
-> **État du projet : rien n'est jouable.** La version 0.1.1 contient un écran de contrôle : il affiche la webcam, le squelette détecté et l'inclinaison du buste. Il fonctionne sous Linux et sous Windows. Voir les [mesures](#mesures) et la [feuille de route](#feuille-de-route).
+> **État du projet : rien n'est jouable.** La version 0.2.0 contient un écran de contrôle, qui affiche la webcam, le squelette détecté et l'inclinaison du buste, et une galerie des sprites du jeu. L'écran de contrôle fonctionne sous Linux et sous Windows. Voir les [mesures](#mesures) et la [feuille de route](#feuille-de-route).
 
 ## Vision
 
@@ -35,7 +35,7 @@ Le jeu est développé par NaturalPad. Cette version s'appuie sur deux projets a
 
 | Sujet | Proposition |
 |---|---|
-| Moteur | Godot 4.8, jeu 2D avec sprites pré-rendus depuis les modèles 3D |
+| Moteur | Godot 4.8, jeu 2D avec sprites pré-rendus depuis les modèles 3D, en vue 3/4 ; 32 orientations pour ce qui tourne |
 | Langages | GDScript pour la logique, C++ (GDExtension) pour la webcam et l'inférence |
 | Webcam | SDL3. Le `CameraServer` de Godot 4.8 ne fonctionne pas sous Windows. |
 | Inférence | ONNX Runtime, sur processeur par défaut, car il suffit sur les deux PC de test, de justesse sur le portable. Le GPU, par le plugin WebGPU, reste une option. Choix à revoir à l'étape 4, avec un vrai rendu. |
@@ -102,7 +102,7 @@ Tourner l'image n'imite pas un corps qui se penche : un essai avec plusieurs jou
 |---|---|---|
 | **1. Documents** (faite) | README, règles de travail, `.gitignore` | Les documents sont relus |
 | **2. Risques** (faite) | Projet Godot et extension C++, webcam et pose affichées dans le jeu, comparaison des modèles | L'inclinaison est stable, avec au moins 20 poses/s et 60 images/s, y compris sous Windows |
-| **3. Assets** | Rendu des ennemis, bonus, récifs et animaux ; inventaire `ASSETS.md` | Tout s'affiche à la bonne échelle dans une scène Godot |
+| **3. Assets** (faite) | Rendu des ennemis, bonus, récifs et animaux ; inventaire `ASSETS.md` | Tout s'affiche à la bonne échelle dans une scène Godot |
 | **4. Base jouable** | Mer, bateau, sillage, trois modes de pilotage, calibration, retour caméra, textes fr/en | Le rendu et le pilotage valent ceux de la version Kotlin 0.13.0, et les tests portés passent |
 | **5. Niveau 1** | Tir, dégâts, bonus, ennemis, dialogues, récifs, boss, victoire et défaite | 5 à 10 personnes le finissent avec leur corps et veulent rejouer. On décide alors de continuer ou non. |
 | **6. Survie et démo** | Vagues, score, menus, difficulté, amplitude des gestes, pauses contre la fatigue | Une démo Steam est possible |
@@ -110,6 +110,8 @@ Tourner l'image n'imite pas un corps qui se penche : un essai avec plusieurs jou
 | **8. Steam** | Succès, sauvegarde cloud, tests sur des PC et webcams variés, page de vente | Le jeu est sorti |
 
 ## Assets et licences
+
+L'inventaire détaillé est dans [ASSETS.md](ASSETS.md).
 
 **Ce dépôt n'a pas encore de licence.** Sans autorisation de NaturalPad, son contenu n'est donc pas réutilisable.
 
@@ -147,6 +149,19 @@ $GODOT --path game --editor               # éditeur
 
 Autres options de l'écran de contrôle : `--threads=N` et `--camera=N`.
 
+**Voir les sprites**, sans webcam :
+
+```bash
+$GODOT --path game res://gallery/asset_gallery.tscn
+```
+
+**Refaire les sprites.** Il faut Blender 5 et les dépôts `HammerAndPlanks` et `hammerAndPlanks` à côté de celui-ci. Compter environ 2 minutes :
+
+```bash
+.venv/bin/python assets-src/build_sprites.py                 # tout
+.venv/bin/python assets-src/build_sprites.py --only skiff    # un seul modèle
+```
+
 **Exporter.** Les archives sont créées dans `build/export/`, avec les modèles et les licences :
 
 ```bash
@@ -169,7 +184,9 @@ ffmpeg -f v4l2 -framerate 30 -video_size 640x480 -i /dev/video0 -t 30 recordings
 
 ```
 extension/     extension C++ : webcam (SDL3), inférence (ONNX Runtime), classe PoseTracker pour Godot
-game/          projet Godot : pose/ (inclinaison, filtre), diagnostics/ (écran de contrôle), i18n/, tests/
+game/          projet Godot : pose/ (inclinaison, filtre), diagnostics/ (écran de contrôle), assets/, sprites/
+               (catalogue), gallery/ (galerie), i18n/, tests/
+assets-src/    fabrication des sprites : catalogue des modèles, rendu Blender, assemblage, tests
 scripts/       téléchargement, compilation, export, tests, comparaison des modèles
 third_party/, models/, build/   générés, non versionnés
 ```
