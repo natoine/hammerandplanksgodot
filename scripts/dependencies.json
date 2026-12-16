@@ -1,0 +1,189 @@
+{
+  "files": [
+    {
+      "name": "godot",
+      "group": "dev",
+      "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
+      "sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+      "size": 66987858,
+      "dest": "third_party/godot",
+      "extract": true,
+      "license": "MIT"
+    },
+    {
+      "name": "sdl3-source",
+      "group": "dev",
+      "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz",
+      "sha256": "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427",
+      "size": 15668511,
+      "dest": "third_party/sdl3-source",
+      "extract": true,
+      "license": "Zlib"
+    },
+    {
+      "name": "onnxruntime-linux",
+      "group": "dev",
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz",
+      "sha256": "bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503",
+      "size": 13425244,
+      "dest": "third_party/onnxruntime-linux",
+      "extract": true,
+      "license": "MIT"
+    },
+    {
+      "name": "webgpu-ep-linux",
+      "group": "dev",
+      "url": "https://files.pythonhosted.org/packages/98/57/656e7b4071d754674fc9f749bcd9dc0229efc685b084ca71932a34d7cad4/onnxruntime_ep_webgpu-0.6.0-py3-none-manylinux_2_28_x86_64.whl",
+      "sha256": "791d991f2779ae23cdd273d4689413e798080cfa4b736012ec53da8cd14a7c79",
+      "size": 7244584,
+      "dest": "third_party/webgpu-ep-linux",
+      "extract": true,
+      "license": "MIT"
+    },
+    {
+      "name": "instanthmr-medium-commercial",
+      "group": "models",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/instanthmr-medium-commercial.onnx",
+      "sha256": "f19d4492eba035337dc4fdc347cf3fe911570e73a765a70a35f9b32d7dec60dc",
+      "size": 129345069,
+      "dest": "models/instanthmr-medium-commercial.onnx",
+      "license": "SAM License"
+    },
+    {
+      "name": "instanthmr-medium-commercial-fit1",
+      "group": "models",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/instanthmr-medium-commercial-fit1.onnx",
+      "sha256": "48d26dce52da3fb167922e36734c16b64d08d439230801414ee484be41d4fe35",
+      "size": 83175072,
+      "dest": "models/instanthmr-medium-commercial-fit1.onnx",
+      "license": "SAM License"
+    },
+    {
+      "name": "instanthmr-medium-commercial-fit2",
+      "group": "models",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/instanthmr-medium-commercial-fit2.onnx",
+      "sha256": "b57bfb83201f6c1a1607abd5a4f747bad5de104d7c9fcfe5c99a9266e9878459",
+      "size": 83250873,
+      "dest": "models/instanthmr-medium-commercial-fit2.onnx",
+      "license": "SAM License"
+    },
+    {
+      "name": "mhr-body",
+      "group": "models",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/mhr-body.onnx",
+      "sha256": "eca2224d724f91b9e4f4bd7c86f6eafc74ab59ff0494bfb462e375cd04dac0fb",
+      "size": 12676712,
+      "dest": "models/mhr-body.onnx",
+      "license": "SAM License"
+    },
+    {
+      "name": "instanthmr-legacy",
+      "group": "compare",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/instanthmr.onnx",
+      "sha256": "f717558094f57d7c9cd084d7981874dbcc3f08e7308501eb98c12844e2cce3b7",
+      "size": 80961622,
+      "dest": "models/compare/instanthmr.onnx",
+      "license": "SAM License, comparaison seulement"
+    },
+    {
+      "name": "llvm-mingw",
+      "group": "windows",
+      "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz",
+      "sha256": "7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be",
+      "size": 84086044,
+      "dest": "third_party/llvm-mingw",
+      "extract": true,
+      "license": "Apache-2.0 avec exception LLVM, outil de compilation"
+    },
+    {
+      "name": "onnxruntime-windows",
+      "group": "windows",
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-win-x64-1.32.0.zip",
+      "sha256": "aaa1d04fcf86bd31e84b90bc0cbde80e632bd0720dcc5d8ba05c4fe45c09d127",
+      "size": 96945131,
+      "dest": "third_party/onnxruntime-windows",
+      "extract": true,
+      "license": "MIT"
+    },
+    {
+      "name": "webgpu-ep-windows",
+      "group": "windows",
+      "url": "https://files.pythonhosted.org/packages/0e/12/25312b2220bdf969a6cdc937e0faad9d6456cadbd602e88bced36f1011af/onnxruntime_ep_webgpu-0.6.0-py3-none-win_amd64.whl",
+      "sha256": "00853e242f74f4b9072e1620bce9222547c2f988265eb674b5749680c8d62fb9",
+      "size": 18122790,
+      "dest": "third_party/webgpu-ep-windows",
+      "extract": true,
+      "license": "MIT"
+    },
+    {
+      "name": "godot-templates",
+      "group": "windows",
+      "url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz",
+      "sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+      "size": 1351038273,
+      "dest": "third_party/godot-templates",
+      "extract": true,
+      "license": "MIT",
+      "only": [
+        "templates/windows_release_x86_64.exe",
+        "templates/windows_debug_x86_64.exe",
+        "templates/windows_release_x86_64_console.exe",
+        "templates/windows_debug_x86_64_console.exe",
+        "templates/linux_release.x86_64",
+        "templates/linux_debug.x86_64",
+        "templates/version.txt"
+      ]
+    },
+    {
+      "name": "sam-license",
+      "group": "models",
+      "url": "https://huggingface.co/momolesang/InstantHMR/resolve/fcde80ffe1181c946ef99251484c80083e8faede/LICENSE",
+      "sha256": "b3a5a0e2d973ab80e6610ccf1cffc40756050d0ace3cd4fec879b3ec290b2e9b",
+      "size": 8204,
+      "dest": "models/LICENSE-SAM.txt",
+      "license": "SAM License"
+    },
+    {
+      "name": "godot-license",
+      "group": "dev",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/LICENSE.txt",
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "size": 1149,
+      "dest": "third_party/godot-legal/LICENSE.txt",
+      "license": "MIT"
+    },
+    {
+      "name": "godot-copyright",
+      "group": "dev",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/COPYRIGHT.txt",
+      "sha256": "6acd88cfabbcdca0e435cb90b2f90145e06bdd84231b63a420a9ee3585f1a07a",
+      "size": 100339,
+      "dest": "third_party/godot-legal/COPYRIGHT.txt",
+      "license": "MIT"
+    }
+  ],
+  "git": [
+    {
+      "name": "godot-cpp",
+      "group": "dev",
+      "url": "https://github.com/godotengine/godot-cpp",
+      "commit": "7d69bf214ce5f4bd2a75ce9047f606bdd536e679",
+      "tag": "10.0.1-stable",
+      "dest": "third_party/godot-cpp",
+      "license": "MIT"
+    },
+    {
+      "name": "gut",
+      "group": "dev",
+      "url": "https://github.com/bitwes/Gut",
+      "commit": "aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605",
+      "tag": "v9.7.1",
+      "dest": "third_party/gut",
+      "copy": {
+        "from": "addons/gut",
+        "to": "game/addons/gut"
+      },
+      "license": "MIT, tests seulement"
+    }
+  ]
+}

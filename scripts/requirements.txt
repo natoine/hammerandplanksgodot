@@ -1,0 +1,7 @@
+# Outils de build (scons, cmake) et de comparaison des modèles.
+scons==4.11.1
+cmake==4.5.1
+numpy
+opencv-python-headless
+onnxruntime==1.32.0
+onnxruntime-ep-webgpu==0.6.0

@@ -68,3 +68,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Dépendances téléchargées par scripts/fetch.py ---
+/third_party/
+/models/
+/game/addons/gut/
+
+# --- Vidéos de test des joueurs : données personnelles ---
+/recordings/

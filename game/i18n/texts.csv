@@ -1,0 +1,25 @@
+keys,en,fr
+DIAG_TITLE,Webcam and pose check,Contrôle de la webcam et de la pose
+DIAG_PRIVACY,Images stay on this PC.,Les images restent sur ce PC.
+DIAG_HELP,"R: set upright posture   G: processor or graphics card   Esc: quit","R : régler la posture droite   G : processeur ou carte graphique   Échap : quitter"
+DIAG_TILT,Tilt: {deg}°,Inclinaison : {deg}°
+DIAG_NO_TILT,Tilt: not visible,Inclinaison : non visible
+DIAG_STATS,"Game: {fps} fps (slowest 1%: {low} fps)
+Camera: {camera_hz} fps ({camera_format})
+Pose: {pose_hz} per second, {inference_ms} ms each
+Delay from camera to game: {age} ms
+Computed on: {provider}","Jeu : {fps} images/s (1 % les plus lentes : {low} images/s)
+Caméra : {camera_hz} images/s ({camera_format})
+Pose : {pose_hz} par seconde, {inference_ms} ms chacune
+Délai de la caméra au jeu : {age} ms
+Calcul sur : {provider}"
+DIAG_CPU,processor,processeur
+DIAG_WEBGPU,graphics card (WebGPU),carte graphique (WebGPU)
+DIAG_FALLBACK,Graphics card unavailable: {reason},Carte graphique indisponible : {reason}
+DIAG_STATUS_OFF,Camera off,Caméra éteinte
+DIAG_STATUS_LOADING,Starting...,Démarrage...
+DIAG_STATUS_RUNNING,Lean left and right,Penchez-vous à gauche et à droite
+DIAG_STATUS_NO_CAMERA,No camera found,Aucune caméra trouvée
+DIAG_STATUS_CAMERA_DENIED,Camera access denied,Accès à la caméra refusé
+DIAG_STATUS_CAMERA_ERROR,Camera error,Erreur de la caméra
+DIAG_STATUS_MODEL_ERROR,Pose model error,Erreur du modèle de pose

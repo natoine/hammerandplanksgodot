@@ -1,0 +1,28 @@
+#!/usr/bin/env python
+"""Extension de pose. À lancer par scripts/build.py, qui prépare SDL3."""
+import os
+
+ROOT = Dir("..").abspath
+platform = ARGUMENTS.get("platform", "linux")
+ort = {"linux": "onnxruntime-linux/onnxruntime-linux-x64-1.32.0",
+       "windows": "onnxruntime-windows/onnxruntime-win-x64-1.32.0"}[platform]
+
+env = SConscript(f"{ROOT}/third_party/godot-cpp/SConstruct", {"api_version": "4.8"})
+env = env.Clone()
+env.Append(CPPPATH=[f"{ROOT}/third_party/{ort}/include", f"{ROOT}/build/sdl3-{platform}/install/include"],
+           LIBPATH=[f"{ROOT}/build/sdl3-{platform}/install/lib"], LIBS=["SDL3"])
+env.Replace(CXXFLAGS=[f for f in env["CXXFLAGS"] if not str(f).startswith("-std=")] + ["-std=c++20"])
+if platform == "windows":
+    env.Append(LIBS=["mfplat", "mf", "mfreadwrite", "mfuuid", "ole32", "oleaut32", "uuid", "user32", "gdi32", "imm32",
+                     "version", "setupapi", "winmm", "advapi32", "shell32", "cfgmgr32"])
+    # godot-cpp demande --gc-sections, qui supprime l'enregistrement des classes Godot (Image…) avec llvm-mingw.
+    # scripts/build.py vérifie le résultat dans la carte de l'édition de liens.
+    env.Append(LINKFLAGS=["-Wl,--no-gc-sections", f"-Wl,-Map={ROOT}/build/extension/windows.{env['target']}.map"])
+else:
+    # Les symboles de SDL restent privés : Godot contient sa propre copie de SDL.
+    env.Append(LIBS=["dl", "pthread", "m"], LINKFLAGS=["-Wl,--exclude-libs,ALL", "-Wl,--no-undefined"])
+
+env.VariantDir(f"{ROOT}/build/extension/{platform}.{env['target']}", "src", duplicate=False)
+library = env.SharedLibrary(f"{ROOT}/game/addons/hap_pose/bin/libhap_pose{env['suffix']}{env['SHLIBSUFFIX']}",
+                            Glob(f"{ROOT}/build/extension/{platform}.{env['target']}/*.cpp"))
+Default(library)

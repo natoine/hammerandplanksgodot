@@ -1,0 +1,23 @@
+[configuration]
+
+entry_symbol = "hap_pose_init"
+compatibility_minimum = "4.8"
+
+[libraries]
+
+linux.debug.x86_64 = "bin/libhap_pose.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "bin/libhap_pose.linux.template_release.x86_64.so"
+windows.debug.x86_64 = "bin/libhap_pose.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "bin/libhap_pose.windows.template_release.x86_64.dll"
+
+[dependencies]
+
+linux.x86_64 = {
+	"bin/libonnxruntime.so": "",
+	"bin/libonnxruntime_providers_webgpu.so": ""
+}
+windows.x86_64 = {
+	"bin/onnxruntime.dll": "",
+	"bin/onnxruntime_providers_webgpu.dll": "",
+	"bin/dxcompiler.dll": ""
+}

@@ -31,7 +31,7 @@ Les deux derniers ne diffèrent que par la casse : vérifier le chemin avant cha
 
 - Aucun texte visible en dur : traductions fr et en, selon la langue du système, repli sur l'anglais.
 - Tout code ajouté ou modifié a ses tests : cas nominal, limites, erreurs. Porter aussi ceux du code Kotlin repris.
-- Tests d'interface : au moins un test automatisé par écran ou parcours. Outil Godot à choisir à l'étape 2.
+- Tests d'interface : au moins un test automatisé par écran ou parcours. Outil : GUT, dans `game/tests/`, scène chargée sans webcam.
 - `CHANGELOG.md` (Keep a Changelog) : le mettre à jour à chaque demande. Y ajouter une ligne au journal des demandes : `date ISO | En tant que…, je veux… | fichiers modifiés`.
 - Version SemVer, à placer dans `project.godot` : PATCH pour une correction, MINOR pour une fonctionnalité, MAJOR pour une rupture. À chaque livraison, l'incrémenter et renommer `[Unreleased]` en `[x.y.z] — AAAA-MM-JJ — Titre court`, avec un nouveau bloc `[Unreleased]` vide au-dessus.
 - Changelog consultable depuis un écran du jeu, à prévoir avec les menus (étape 6).
@@ -39,7 +39,17 @@ Les deux derniers ne diffèrent que par la casse : vérifier le chemin avant cha
 - Sans objet ici : surfaces web et mobile, Playwright, `versionCode`, suivi de `setupserviceweb` en début de session.
 - Versionner les `*.import`, les `*.uid` et `export_presets.cfg`. Ne jamais versionner les modèles `*.onnx`.
 
-Commandes de build et de test : aucune pour l'instant, à ajouter ici dès qu'elles existent.
+## Commandes
+
+```bash
+python3 scripts/fetch.py [dev models compare windows]   # dépendances épinglées dans scripts/dependencies.json
+.venv/bin/python scripts/build.py [--platform windows] [--release]
+.venv/bin/python scripts/test.py                        # tout : Python, C++, Godot
+.venv/bin/python scripts/export.py windows|linux        # build/export/*.zip
+third_party/godot/Godot_v4.8-stable_linux.x86_64 --path game -- --bench=10 [--gpu] [--threads=N]
+```
+
+`--bench` et l'écran de contrôle allument la webcam de l'utilisateur : le prévenir, et ne jamais enregistrer ni regarder ses images sans son accord.
 
 ## Pièges
 
@@ -49,8 +59,16 @@ Commandes de build et de test : aucune pour l'instant, à ajouter ici dès qu'el
 - Livrer seulement `medium-commercial` (ou ses variantes fit). `nano`, `tiny`, `small` et `medium` sont non commerciaux.
 - Le réseau ne donne pas les points 3D : ils viennent de `mhr-body.onnx`. Ne demander que la sortie `joints_3d`, pas le maillage.
 - Ne pas reprendre le prétraitement Kotlin (224 px, ancien modèle). Lire `image_size` dans les métadonnées et suivre `instanthmr/inference.py` pour le découpage et `cliff_cond`.
-- Les variantes fit ont d'autres entrées (`crop_box`, `cam`, image en `uint8`) et donnent `joints_2d` en pixels, au lieu de [-1, 1].
-- Repère : environ 50 ms par image pour l'ancien `instanthmr.onnx`, sur le processeur de ce PC (4 threads).
+- Modèle retenu : `medium-commercial` sans fit, sur processeur par défaut. Les variantes fit n'apportent pas de gain net et sont bruitées sur GPU. Mesures : README.
+- `scripts/pose_reference.py` est la référence ; le C++ doit donner le même résultat (testé).
+
+**Extension et bibliothèques**
+- Sous Windows, garder `--no-gc-sections` : sinon llvm-mingw supprime l'enregistrement des classes Godot (« Cannot find instance binding callbacks »). `build.py` le vérifie.
+- SDL3 n'active la caméra que si son sous-système vidéo est compilé (`build.py` le vérifie).
+- ONNX Runtime se charge par chemin absolu : sous Windows, `System32` peut contenir un autre `onnxruntime.dll`.
+- ONNX Runtime et le plugin WebGPU exigent le redistribuable Visual C++ sous Windows. À installer par Steam.
+- Le plugin WebGPU n'accepte qu'un périphérique et choisit lui-même la carte.
+- La webcam de ce PC livre 18 images/s au lieu de 30 (constaté le soir, aussi avec ffmpeg) : ce n'est pas un défaut du code.
 
 **Blender 5.0.1**
 - `bpy.ops.import_scene.fbx` plante. Dans notre copie de `render_boat.py`, utiliser `bpy.ops.wm.fbx_import`.
